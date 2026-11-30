@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Da1syy Cattery🔰</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+  rel="stylesheet"
+/>
+
+<body>
+  <!-- หน้าแรก: โฟลเดอร์และปุ่มเข้าสู่หน้าสมาชิก -->
+  <section id="landing" class="landing-screen">
+    <h1 class="brand-logo">DA1SYY CATTERY</h1>
+    <div class="accent-bars">
+      <span class="bar bar-purple"></span>
+      <span class="bar bar-blue"></span>
+      <span class="bar bar-green"></span>
+    </div>
+    
+    <!-- หน้ากดเข้าเว็บ 1 คลิก เพื่อให้เพลงเล่นได้ทันที -->
+  <div id="enterOverlay" class="enter-overlay" onclick="enterSite()">
+    <div class="enter-box">
+      <div class="enter-title">DA1SYY CATTERY</div>
+      <div class="enter-sub">[ แตะหน้าจอเพื่อเข้าสู่เว็บไซต์ ]</div>
+    </div>
+  </div>
+
+<div class="folder-card" onclick="openMembers()">
+  <div class="folder-tab"></div>
+  <div class="folder-body">
+    <img src="images/bg.png" alt="CATTERY" class="folder-bg-img" />
+    <div class="folder-info">
+      <div class="folder-title">CATTERY</div>
+      <div class="folder-sub">ZEROX MEMBER</div>
+    </div>
+    <button type="button" class="folder-arrow" aria-label="เปิดโฟลเดอร์">➜</button>
+  </div>
+</div>
+
+
+    <a href="#members" class="pill-btn" onclick="openMembers()">ดูสมาชิก &rsaquo;</a>
+  </section>
+
+  <!-- หน้าสมาชิก -->
+  <main id="members" class="members-page">
+    <div class="top-brand">DA1SY CATTERY</div>
+
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="ค้นหาชื่อ, @handle, UID หรือ Role..."
+        oninput="filterMembers()"
+      />
+    </div>
+
+    <!-- หมวด FOUNDER -->
+    <section class="group-section">
+      <div class="group-header founder-header">
+        <span>FOUNDER</span>
+      </div>
+
+      <div class="founder-list">
+        <article class="founder-card" data-search="NongDa1syy @khunpdezy.kk">
+          <div class="avatar-box">
+              <img src="images/chisa.jpeg" alt="NongDa1syy" />
+            <div class="avatar-placeholder"></div>
+          </div>
+          <div class="member-meta">
+            <div class="member-name">
+              NongDa1syy <span class="badge-crown">👑</span> <span class="tag-red">Peak of Server Allain</span>
+              <a
+                href="https://www.tiktok.com/@khunpdezy.kk"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="handle-link"
+              >@khunpdezy.kk</a>
+            </div>
+            <div class="member-uid">YouTube & TikTok : NongDa1syy
+            </div>
+            <span class="tag-gold">Creator</span>
+          </div>
+          <div class="role-pill founder-pill">✦ FOUNDER</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- หมวด PERFECTSHOT -->
+    <section class="group-section">
+      <div class="group-header ps-header">
+        <span>แก๊งค์สตรีมเมอร์ • เพื่อนๆในกลุ่ม</span>
+      </div>
+
+      <div class="member-grid">
+        <article class="ps-card" data-search="Khawoat">
+          <div class="avatar-sm"
+            <img src="images/michiru.jpeg" alt="ข้าวไม่อร่อยนะ" />
+            </div>
+          <div class="ps-info">
+            <div class="ps-name">
+              ข้าวไม่อร่อยนะ <span class="tag-red">Peak of Server Murad</span>
+              <span class="tag-red">Peak of Server Allain</span>
+            </div>
+            <div class="ps-subrow">
+              <a
+                href="https://www.tiktok.com/@khawmaiaroyna"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="handle-link handle-sm"
+              >@khawmaiaroyna</a>
+            </div>
+          </div>
+          <span class="ps-badge">Friend</span>
+        </article>
+
+        <article class="ps-card" data-search="Reflexgz">
+          <div class="avatar-sm">
+            <img src="images/kayoko.jpeg" alt="Reflexgz" />
+          </div>
+          <div class="ps-info">
+            <div class="ps-name">
+              Reflexgz <span class="tag-orange">Top Server Allain & Lu Bu #1</span>
+              <span class="tag-red">Peak of Server Murad</span>
+            </div>
+            <div class="ps-subrow">
+              <a
+                href="https://www.tiktok.com/@refl_exgz2"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="handle-link handle-sm"
+              >@refl_exgz2</a>
+            </div>
+          </div>
+          <span class="ps-badge">Friend</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- หมวดย่อยตัวอย่างด้านล่าง -->
+    <section class="group-section">
+      <div class="sub-header">พูดคุยกันได้ที่</div>
+      <div class="member-grid">
+        <article class="ps-card" data-search="Discord">
+          <div class="avatar-sm">
+            <img src="images/discord.png" alt="Discord" />
+          </div>
+          <div class="ps-info">
+            <div class="ps-name">Discord</div>
+            <div class="ps-subrow">
+              <a
+                href="https://discord.gg/5nsxGhfEnG"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="handle-link handle-sm"
+              >กดที่นี่เพื่อเข้า</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+<!-- ไฟล์เพลง (เปลี่ยน pixy-legacy.mp3 เป็นชื่อไฟล์เพลงของคุณ) -->
+<audio id="bgm" src="pixy-legacy.mp3" loop preload="auto"></audio>
+
+<!-- Music Player มุมขวาล่าง -->
+<aside class="music-player" aria-label="เครื่องเล่นเพลง">
+  <div class="music-top">
+    <div class="cover-art">
+      <img src="images/disc.jpg" alt="PIXY - LEGACY" />
+  </div>
+    <div class="track-info">
+      <div class="track-title">PIXY - LEGACY</div>
+    </div>
+  </div>
+  <div class="progress-row">
+    <span id="currentTime">00:00</span>
+    <div class="progress-track" id="progressTrack">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <span id="durationTime">-00:00</span>
+  </div>
+  <div class="player-controls">
+    <button type="button" id="prevBtn" aria-label="ก่อนหน้า">⏮</button>
+    <button type="button" class="play-btn" id="playBtn" aria-label="เล่นหรือหยุด">▶</button>
+    <button type="button" id="nextBtn" aria-label="ถัดไป">⏭</button>
+  </div>
+</aside>
+
+
+  <script>
+    function openMembers() {
+      const membersEl = document.getElementById("members");
+      membersEl.classList.add("active");
+      membersEl.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function filterMembers() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cards = document.querySelectorAll(".founder-card, .ps-card");
+      cards.forEach((card) => {
+        const text = (card.dataset.search || card.textContent).toLowerCase();
+        card.style.display = text.includes(q) ? "" : "none";
+      });
+    }
+    
+    const bgm = document.getElementById("bgm");
+    const playBtn = document.getElementById("playBtn");
+    const enterOverlay = document.getElementById("enterOverlay");
+    const currentTimeEl = document.getElementById("currentTime");
+    const durationTimeEl = document.getElementById("durationTime");
+    const progressFill = document.getElementById("progressFill");
+    const progressTrack = document.getElementById("progressTrack");
+
+    let isPlaying = false;
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "00:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updatePlayUI(playing) {
+      isPlaying = playing;
+      playBtn.textContent = playing ? "⏸" : "▶";
+    }
+
+    async function tryAutoPlay() {
+      try {
+        await bgm.play();
+        updatePlayUI(true);
+      } catch (err) {
+      // หากเบราว์เซอร์บล็อก autoplay ให้รอการคลิก/แตะครั้งแรกของผู้ใช้
+        updatePlayUI(false);
+        const unlockOnInteract = async () => {
+          try {
+            await bgm.play();
+            updatePlayUI(true);
+          } catch (_) {}
+          document.removeEventListener("click", unlockOnInteract);
+          document.removeEventListener("touchstart", unlockOnInteract);
+          document.removeEventListener("keydown", unlockOnInteract);
+        };
+        document.addEventListener("click", unlockOnInteract, { once: true });
+        document.addEventListener("touchstart", unlockOnInteract, { once: true });
+        document.addEventListener("keydown", unlockOnInteract, { once: true });
+      }
+    }
+
+    playBtn.addEventListener("click", async () => {
+      if (bgm.paused) {
+        await bgm.play();
+        updatePlayUI(true);
+      } else {
+        bgm.pause();
+        updatePlayUI(false);
+      }
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      bgm.currentTime = Math.max(0, bgm.currentTime - 10);
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      bgm.currentTime = Math.min(bgm.duration || 0, bgm.currentTime + 10);
+    });
+
+    bgm.addEventListener("timeupdate", () => {
+      currentTimeEl.textContent = formatTime(bgm.currentTime);
+      const remain = (bgm.duration || 0) - bgm.currentTime;
+      durationTimeEl.textContent = `-${formatTime(remain)}`;
+      if (bgm.duration > 0) {
+        progressFill.style.width = `${(bgm.currentTime / bgm.duration) * 100}%`;
+      }
+    });
+    
+    bgm.addEventListener("error", () => {
+      console.error("โหลดไฟล์เพลงไม่ได้ กรุณาเช็กชื่อไฟล์หรือ path:", bgm.src);
+      alert("โหลดไฟล์เพลงไม่ได้ค่ะ กรุณาเช็กชื่อไฟล์และตำแหน่งไฟล์เพลงอีกครั้ง");
+    });
+
+    bgm.addEventListener("canplay", () => {
+      console.log("ไฟล์เพลงพร้อมเล่นแล้ว");
+    });
+
+    progressTrack.addEventListener("click", (e) => {
+      if (!bgm.duration) return;
+      const rect = progressTrack.getBoundingClientRect();
+      const ratio = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+      bgm.currentTime = ratio * bgm.duration;
+    });
+    
+    function enterSite() {
+    enterOverlay.classList.add("hidden");
+    bgm.volume = 0.6; // ปรับระดับเสียงเริ่มต้น (0.0 - 1.0)
+    bgm.play().then(() => {
+      playBtn.textContent = "⏸";
+    }).catch((err) => {
+      console.error("เล่นเพลงไม่ได้:", err);
+    });
+  }
+
+  // เผื่อกรณีเบราว์เซอร์ยอมให้เล่นอัตโนมัติโดยไม่ต้องกด
+  window.addEventListener("load", () => {
+    bgm.play().then(() => {
+      playBtn.textContent = "⏸";
+      enterOverlay.classList.add("hidden");
+    }).catch(() => {
+      // ถ้าเบราว์เซอร์บล็อก จะค้างหน้า enterOverlay ไว้รอผู้ใช้แตะ 1 ครั้ง
+    });
+  });
+    
+    window.addEventListener("DOMContentLoaded", tryAutoPlay);
+  </script>
+
+</body>
+</html>
