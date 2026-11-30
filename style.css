@@ -1,0 +1,785 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-dark: #07080a;
+  --text-main: #f4f6f8;
+  --text-muted: #9aa3b2;
+  --neon-green: #8cff4b;
+  --founder-red: #ff3b30;
+  --ps-blue: #2ea8ff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 50% 15%, rgba(140, 255, 75, 0.06), transparent 45%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* ================= หน้าแรก (Landing) ================= */
+.landing-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  gap: 18px;
+}
+
+/* หัวข้อใหญ่หน้าแรก */
+.brand-logo {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(1.5rem, 4.2vw, 2.8rem);
+  letter-spacing: 0.08em;
+  color: var(--neon-green);
+  text-shadow:
+    0 0 12px rgba(140, 255, 75, 0.75),
+    0 0 28px rgba(140, 255, 75, 0.35);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* หัวข้อเล็กด้านบนหน้าสมาชิก */
+.top-brand {
+  font-family: "Press Start 2P", monospace;
+  text-align: center;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--neon-green);
+  text-shadow: 0 0 12px rgba(140, 255, 75, 0.5);
+  margin-bottom: 18px;
+}
+
+.accent-bars {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.bar {
+  width: 68px;
+  height: 5px;
+  border-radius: 999px;
+}
+
+.bar-purple {
+  background: linear-gradient(90deg, #9b5cff, #c084fc);
+}
+
+.bar-blue {
+  background: linear-gradient(90deg, #2ea8ff, #38bdf8);
+}
+
+.bar-green {
+  background: linear-gradient(90deg, #4ade80, #a3e635);
+}
+
+.folder-card {
+  position: relative;
+  width: min(440px, 90vw);
+  margin-top: 14px;
+  cursor: pointer;
+  transform: rotate(-3deg);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.folder-card:hover {
+  transform: rotate(-1.5deg) translateY(-4px);
+  filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.7));
+}
+
+.folder-tab {
+  width: 48%;
+  height: 24px;
+  background: linear-gradient(135deg, #2a241d, #8a4b16);
+  border-radius: 14px 14px 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: none;
+}
+
+.folder-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 24px;
+  border-radius: 0 18px 18px 18px;
+  background: linear-gradient(125deg, #d7dde4 0%, #aeb7c2 55%, #8d5824 100%);
+  color: #12151a;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
+}
+
+.folder-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.folder-sub {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+.folder-arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: none;
+  background: #8cff4b;
+  color: #091105;
+  font-size: 1.1rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.pill-btn {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: #14171d;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.pill-btn:hover {
+  background: #1d222b;
+  border-color: rgba(140, 255, 75, 0.5);
+}
+
+/* ================= หน้าสมาชิก ================= */
+.members-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 20px 140px;
+}
+
+  /* หัวข้อเล็กด้านบนหน้าสมาชิก */
+.top-brand {
+  font-family: "Press Start 2P", monospace;
+  text-align: center;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--neon-green);
+  text-shadow: 0 0 12px rgba(140, 255, 75, 0.5);
+  margin-bottom: 18px;
+}
+
+.search-box {
+  max-width: 520px;
+  margin: 0 auto 32px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(18, 21, 28, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.search-box input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-main);
+  font-size: 0.92rem;
+}
+
+.group-section {
+  margin-bottom: 36px;
+}
+
+.group-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin-bottom: 16px;
+}
+
+.group-header::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.founder-header {
+  color: var(--founder-red);
+}
+
+.ps-header {
+  color: var(--ps-blue);
+}
+
+.sub-header {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+/* ลิงก์ @handle ที่กดเปิดปลายทางได้ */
+.handle-link {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--neon-green);
+  background: rgba(140, 255, 75, 0.1);
+  border: 1px solid rgba(140, 255, 75, 0.35);
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.handle-link:hover {
+  background: rgba(140, 255, 75, 0.22);
+  border-color: var(--neon-green);
+  transform: translateY(-1px);
+}
+
+.handle-link.handle-sm {
+  margin-left: 0;
+  padding: 1px 7px;
+  font-size: 0.7rem;
+  color: #7cc8ff;
+  background: rgba(46, 168, 255, 0.12);
+  border-color: rgba(46, 168, 255, 0.35);
+}
+
+.handle-link.handle-sm:hover {
+  background: rgba(46, 168, 255, 0.25);
+  border-color: var(--ps-blue);
+}
+
+/* การ์ด FOUNDER */
+.founder-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.founder-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(255, 59, 48, 0.65);
+  background:
+    radial-gradient(circle at 52% 45%, rgba(255, 55, 45, 0.35), rgba(38, 8, 10, 0.92) 68%);
+  box-shadow: 0 8px 24px rgba(255, 59, 48, 0.12);
+  flex-wrap: wrap;
+}
+
+.avatar-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: #1c2028;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.avatar-placeholder {
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.member-meta {
+  flex: 1;
+  min-width: 220px;
+}
+
+.member-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.member-uid {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.role-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.founder-pill {
+  background: rgba(255, 59, 48, 0.2);
+  border: 1px solid rgba(255, 59, 48, 0.7);
+  color: #ff7b73;
+}
+
+.social-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(12, 14, 19, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 0.8rem;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.social-pill:hover {
+  background: rgba(255, 59, 48, 0.22);
+  border-color: rgba(255, 59, 48, 0.7);
+}
+
+/* การ์ด PERFECTSHOT (2 คอลัมน์) */
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ps-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(16, 62, 118, 0.65), rgba(14, 24, 42, 0.85));
+  border: 1px solid rgba(46, 168, 255, 0.55);
+}
+
+.avatar-sm {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #192436;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ps-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ps-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ps-subrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.ps-uid {
+  font-size: 0.74rem;
+  color: #a7c4e5;
+}
+
+.tag-gold {
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(250, 204, 21, 0.2);
+  color: #fde047;
+  margin-left: 4px;
+}
+
+.tag-red {
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(248, 113, 113, 0.2);
+  color: #fca5a5;
+  margin-left: 4px;
+}
+
+.tag-orange {
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(248, 113, 1, 0.2);
+  color: orange;
+  margin-left: 4px;
+}
+
+.tag-purple {
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(128, 0, 128, 0.2);
+  color: purple;
+  margin-left: 4px;
+}
+
+.ps-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(10, 22, 40, 0.85);
+  border: 1px solid rgba(46, 168, 255, 0.45);
+  color: #7cc8ff;
+}
+
+.social-mini {
+  font-size: 0.85rem;
+  color: var(--text-main);
+  text-decoration: none;
+  opacity: 0.85;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.social-mini:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* ================= Music Player มุมขวาล่าง ================= */
+.music-player {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 260px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(15, 18, 24, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  z-index: 50;
+}
+
+.music-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.cover-art {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+}
+
+.track-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 18%;
+  height: 100%;
+  background: var(--text-main);
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.player-controls button {
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.player-controls .play-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--text-main);
+  color: #090b0f;
+  font-size: 0.8rem;
+  display: grid;
+  place-items: center;
+}
+
+@media (max-width: 768px) {
+  .member-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .music-player {
+    width: calc(100% - 32px);
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+.enter-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 8, 10, 0.96);
+  backdrop-filter: blur(12px);
+  display: grid;
+  place-items: center;
+  z-index: 9999;
+  cursor: pointer;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.enter-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.enter-box {
+  text-align: center;
+  padding: 24px;
+}
+
+.enter-title {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(1.3rem, 4vw, 2.2rem);
+  color: var(--neon-green);
+  text-shadow: 0 0 16px rgba(140, 255, 75, 0.7);
+  margin-bottom: 16px;
+}
+
+.enter-sub {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  animation: pulseText 1.6s infinite ease-in-out;
+}
+
+@keyframes pulseText {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+/* บังคับขนาดกรอบรูปเล็กในการ์ดสมาชิก */
+.avatar-sm,
+[class*="avatar"] img,
+.member-card img,
+.ps-card img {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  object-fit: cover !important;
+  border-radius: 10px !important;
+  flex-shrink: 0 !important;
+}
+
+/* ล็อกกรอบแม่ไม่ให้ขยายตามรูป */
+.avatar-sm {
+  width: 44px !important;
+  height: 44px !important;
+  overflow: hidden !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* กันข้อความด้านข้างเบียดหรือซ้อนกัน */
+.ps-card,
+.member-card {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  overflow: hidden !important;
+}
+
+.ps-info,
+.member-meta {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+.avatar-box {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  display: block;
+  flex-shrink: 0;
+}
+
+.avatar-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* บังคับให้รูปในกล่องของโซน Founder เต็มกรอบพอดี */
+.founder-card [class*="avatar"],
+.founder-card .avatar-box,
+.founder-card .avatar {
+  padding: 0 !important;
+  overflow: hidden !important;
+  display: block !important;
+}
+
+.founder-card [class*="avatar"] img,
+.founder-card .avatar-box img,
+.founder-card .avatar img,
+.founder-card img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: inherit !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+}
+
+.cover-art {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.cover-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+.folder-body {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 24px;
+  border-radius: 0 18px 18px 18px;
+  background: linear-gradient(125deg, #d7dde4 0%, #aeb7c2 55%, #8d5824 100%);
+  color: #12151a;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
+}
+
+.folder-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35; /* ปรับความเข้มของรูปพื้นหลัง (0.1 - 1.0) */
+  z-index: 0;
+  pointer-events: none;
+}
+
+.folder-info,
+.folder-arrow {
+  position: relative;
+  z-index: 1;
+}
+
+.other-header {
+  color: #b57bff;
+  text-shadow: 0 0 12px rgba(181, 123, 255, 0.35);
+}
+
+/* การ์ดหมวดอื่นๆ โทนม่วง */
+.ps-card.other-card {
+  background: linear-gradient(90deg, rgba(88, 28, 135, 0.58), rgba(24, 14, 42, 0.88)) !important;
+  border: 1px solid rgba(192, 132, 252, 0.55) !important;
+  box-shadow: 0 8px 22px rgba(147, 51, 234, 0.14);
+}
+
+.ps-card.other-card .avatar-sm {
+  background: #241538;
+  border-color: rgba(192, 132, 252, 0.35);
+}
+
+.handle-link.handle-purple {
+  color: #d8b4fe;
+  background: rgba(168, 85, 247, 0.16);
+  border-color: rgba(192, 132, 252, 0.42);
+}
+
+.handle-link.handle-purple:hover {
+  background: rgba(168, 85, 247, 0.28);
+  border-color: #c084fc;
+}
