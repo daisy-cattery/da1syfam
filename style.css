@@ -755,3 +755,31 @@ body {
   position: relative;
   z-index: 1;
 }
+
+.other-header {
+  color: #b57bff;
+  text-shadow: 0 0 12px rgba(181, 123, 255, 0.35);
+}
+
+/* การ์ดหมวดอื่นๆ โทนม่วง */
+.ps-card.other-card {
+  background: linear-gradient(90deg, rgba(88, 28, 135, 0.58), rgba(24, 14, 42, 0.88)) !important;
+  border: 1px solid rgba(192, 132, 252, 0.55) !important;
+  box-shadow: 0 8px 22px rgba(147, 51, 234, 0.14);
+}
+
+.ps-card.other-card .avatar-sm {
+  background: #241538;
+  border-color: rgba(192, 132, 252, 0.35);
+}
+
+.handle-link.handle-purple {
+  color: #d8b4fe;
+  background: rgba(168, 85, 247, 0.16);
+  border-color: rgba(192, 132, 252, 0.42);
+}
+
+.handle-link.handle-purple:hover {
+  background: rgba(168, 85, 247, 0.28);
+  border-color: #c084fc;
+}
